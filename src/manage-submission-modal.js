@@ -8,6 +8,7 @@ import DBPLitElement from '@dbp-toolkit/common/dbp-lit-element';
 import {Modal} from '@dbp-toolkit/common/src/modal.js';
 import {createInstance} from './i18n.js';
 import {MANAGE_FORMS_COMPONENT_STYLES} from './manage-forms-component-styles.js';
+import mime from 'mime';
 
 export class ManageSubmissionModal extends ScopedElementsMixin(DBPLitElement) {
     constructor() {
@@ -272,6 +273,7 @@ export class ManageSubmissionModal extends ScopedElementsMixin(DBPLitElement) {
 
     renderFileItem(file) {
         const fileSize = this.formatFileSize(file.fileSize);
+        const fileExtension = mime.getExtension(file.mimeType);
 
         return html`
             <div class="file-block">
@@ -281,7 +283,9 @@ export class ManageSubmissionModal extends ScopedElementsMixin(DBPLitElement) {
                         ${
                             file.mimeType
                                 ? html`
-                                      <span class="file-type">(${file.mimeType})</span>
+                                      <span class="file-type">
+                                          (${fileExtension ? fileExtension : file.mimeType})
+                                      </span>
                                   `
                                 : ''
                         }

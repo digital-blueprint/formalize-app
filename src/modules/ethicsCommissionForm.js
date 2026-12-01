@@ -5716,7 +5716,7 @@ class FormalizeFormElement extends BaseFormElement {
                             <div class="file-upload-limit-warning">
                                 <span>${i18n.t('render-form.download-widget.file-upload-count-limit-warning', {count: this.fileUploadLimits?.allowedFileUploadCount?.attachments})}</span>
                                 <span>${i18n.t('render-form.download-widget.file-upload-size-limit-warning', {size: this.fileUploadLimits?.fileSizeLimit?.attachments})}</span>
-                                <span>${i18n.t('render-form.download-widget.file-upload-mime-type-limit-warning', {mimeTypes: this.fileUploadLimits?.allowedMimeTypes?.attachments?.join(', ')})}</span>
+                                <span>${i18n.t('render-form.download-widget.file-upload-extension-limit-warning', {extensions: this.fileUploadLimits?.allowedFileExtensions?.attachments})}</span>
                             </div>
                         </div>
 
@@ -5871,15 +5871,7 @@ class FormalizeFormElement extends BaseFormElement {
                                                   )}
                                               </span>
                                               <span>
-                                                  ${i18n.t(
-                                                      'render-form.download-widget.file-upload-mime-type-limit-warning',
-                                                      {
-                                                          mimeTypes:
-                                                              this.fileUploadLimits?.allowedMimeTypes?.voting?.join(
-                                                                  ', ',
-                                                              ),
-                                                      },
-                                                  )}
+                                                  ${i18n.t('render-form.download-widget.file-upload-extension-limit-warning', {extensions: this.fileUploadLimits?.allowedFileExtensions?.voting})}
                                               </span>
                                           </div>
                                       </div>

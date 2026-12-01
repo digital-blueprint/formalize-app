@@ -35,6 +35,7 @@ import {
     isSubmittedStateEnabled,
     FORM_PERMISSIONS,
 } from '../utils.js';
+import mime from 'mime';
 
 /** @typedef {import('lit').CSSResultGroup} CSSResultGroup */
 export const FILE_SECURITY_VALIDATION_ERROR_ID =
@@ -1657,6 +1658,7 @@ export class BaseFormElement extends AuthMixin(ScopedElementsMixin(DBPLitElement
      */
     addFileBlock(file, identifier, fileGroup = 'attachments', viewPdf = true) {
         const groupData = this.getOrCreateFileGroup(fileGroup);
+        const fileExtension = mime.getExtension(file.type);
         const isPdf = file.type === 'application/pdf';
         const canViewPdf =
             viewPdf && isPdf && this._('#pdf-view-modal') && this._('dbp-pdf-viewer');
@@ -1666,7 +1668,9 @@ export class BaseFormElement extends AuthMixin(ScopedElementsMixin(DBPLitElement
                 <span class="file-info">
                     <strong class="file-name">${file.name}</strong>
                     <span class="additional-data">
-                        <span class="file-type">(${file.type})</span>
+                        <span class="file-type">
+                            (${fileExtension ? fileExtension : file.type})
+                        </span>
                         <span class="file-size">${(file.size / 1024).toFixed(2)} KB</span>
                     </span>
                 </span>
@@ -1735,6 +1739,7 @@ export class BaseFormElement extends AuthMixin(ScopedElementsMixin(DBPLitElement
             fileSizeLimit: {},
             minFileUploadCount: {},
             allowedMimeTypes: {},
+            allowedFileExtensions: {},
         };
 
         try {
@@ -1744,7 +1749,13 @@ export class BaseFormElement extends AuthMixin(ScopedElementsMixin(DBPLitElement
                 fileUploadLimits.allowedFileUploadCount[type] = fileField.maxNumber;
                 fileUploadLimits.minFileUploadCount[type] = fileField.minNumber;
                 fileUploadLimits.fileSizeLimit[type] = fileField.maxSizeMb;
-                fileUploadLimits.allowedMimeTypes[type] = fileField.allowedMimeTypes;
+                fileUploadLimits.allowedMimeTypes[type] = fileField.allowedMimeTypes ?? [];
+                let allowedFileExtensions = [];
+                for (const mimeType of fileUploadLimits.allowedMimeTypes[type]) {
+                    const fileExtension = mime.getExtension(mimeType);
+                    allowedFileExtensions.push(fileExtension ? fileExtension : mimeType);
+                }
+                fileUploadLimits.allowedFileExtensions[type] = allowedFileExtensions.join(', ');
             }
             return fileUploadLimits;
         } catch (e) {
