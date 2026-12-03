@@ -1322,10 +1322,10 @@ class FormalizeFormElement extends BaseFormElement {
                 </dbp-form-enum-view>
 
                 <article>
-
                     <dbp-form-string-view
                         subscribe="lang"
                         name="registryNumber"
+                        ?hidden=${!this.isAdmin}
                         label="${i18n.t('render-form.forms.ethics-commission-form.registry-number-label')}"
                         description="${i18n.t('render-form.forms.ethics-commission-form.registry-number-description')}"
                         value=${data.registryNumber || ''}></dbp-form-string-view>
@@ -1537,72 +1537,68 @@ class FormalizeFormElement extends BaseFormElement {
                             : ''
                     }
 
+
+                    <dbp-form-date-view
+                        subscribe="lang"
+                        name="studyDescription"
+                        ?hidden=${!this.isAdmin}
+                        label="${i18n.t(
+                            'render-form.forms.ethics-commission-form.study-description-label',
+                        )}"
+                        value=${data.studyDescription || ''}></dbp-form-date-view>
+
+                    <dbp-form-date-view
+                        subscribe="lang"
+                        name="studyDescriptionDateOfTransmission"
+                        ?hidden=${!this.isAdmin}
+                        label="${i18n.t(
+                            'render-form.forms.ethics-commission-form.date-of-transmission-label',
+                        )}"
+                        value=${data.studyDescriptionDateOfTransmission || ''}></dbp-form-date-view>
+
+                    <dbp-form-enum-view
+                        subscribe="lang"
+                        name="dataProtectionChecked"
+                        ?hidden=${!this.isAdmin}
+                        label="${i18n.t(
+                            'render-form.forms.ethics-commission-form.data-protection-checked-label',
+                        )}"
+                        .items=${{
+                            'yes-at': i18n.t(
+                                'render-form.forms.ethics-commission-form.data-protection-checked-label-yes-at',
+                            ),
+                            not: i18n.t(
+                                'render-form.forms.ethics-commission-form.data-protection-checked-label-not',
+                            ),
+                        }}
+                        .value=${data.dataProtectionChecked || ''}></dbp-form-enum-view>
+
                     ${
-                        this.isAdmin
+                        data.dataProtectionChecked === 'yes-at'
                             ? html`
                                   <dbp-form-date-view
                                       subscribe="lang"
-                                      name="studyDescription"
+                                      name="dataProtectionDate"
+                                      ?hidden=${!this.isAdmin}
                                       label="${i18n.t(
-                                          'render-form.forms.ethics-commission-form.study-description-label',
+                                          'render-form.forms.ethics-commission-form.data-protection-date-label',
                                       )}"
-                                      value=${data.studyDescription || ''}></dbp-form-date-view>
-
-                                  <dbp-form-date-view
-                                      subscribe="lang"
-                                      name="studyDescriptionDateOfTransmission"
-                                      label="${i18n.t(
-                                          'render-form.forms.ethics-commission-form.date-of-transmission-label',
-                                      )}"
-                                      value=${
-                                          data.studyDescriptionDateOfTransmission || ''
-                                      }></dbp-form-date-view>
-
-                                  <dbp-form-enum-view
-                                      subscribe="lang"
-                                      name="dataProtectionChecked"
-                                      label="${i18n.t(
-                                          'render-form.forms.ethics-commission-form.data-protection-checked-label',
-                                      )}"
-                                      .items=${{
-                                          'yes-at': i18n.t(
-                                              'render-form.forms.ethics-commission-form.data-protection-checked-label-yes-at',
-                                          ),
-                                          not: i18n.t(
-                                              'render-form.forms.ethics-commission-form.data-protection-checked-label-not',
-                                          ),
-                                      }}
-                                      .value=${data.dataProtectionChecked || ''}></dbp-form-enum-view>
-
-                                  ${
-                                      data.dataProtectionChecked === 'yes-at'
-                                          ? html`
-                                                <dbp-form-date-view
-                                                    subscribe="lang"
-                                                    name="dataProtectionDate"
-                                                    label="${i18n.t(
-                                                        'render-form.forms.ethics-commission-form.data-protection-date-label',
-                                                    )}"
-                                                    value=${
-                                                        data.dataProtectionDate || ''
-                                                    }></dbp-form-date-view>
-                                            `
-                                          : data.dataProtectionChecked === 'not'
-                                            ? html`
-                                                  <dbp-form-string-view
-                                                      subscribe="lang"
-                                                      name="dataProtectionComment"
-                                                      label="${i18n.t(
-                                                          'render-form.forms.ethics-commission-form.data-protection-comment-label',
-                                                      )}"
-                                                      value=${
-                                                          data.dataProtectionComment || ''
-                                                      }></dbp-form-string-view>
-                                              `
-                                            : ''
-                                  }
+                                      value=${data.dataProtectionDate || ''}></dbp-form-date-view>
                               `
-                            : ''
+                            : data.dataProtectionChecked === 'not'
+                              ? html`
+                                    <dbp-form-string-view
+                                        subscribe="lang"
+                                        name="dataProtectionComment"
+                                        ?hidden=${!this.isAdmin}
+                                        label="${i18n.t(
+                                            'render-form.forms.ethics-commission-form.data-protection-comment-label',
+                                        )}"
+                                        value=${
+                                            data.dataProtectionComment || ''
+                                        }></dbp-form-string-view>
+                                `
+                              : ''
                     }
 
                     <dbp-form-string-view
@@ -3298,7 +3294,7 @@ class FormalizeFormElement extends BaseFormElement {
                     </div>
                 </article>
 
-                <article class="article-votum-file-attachments">
+                <article class="article-votum-file-attachments" ?hidden=${!this.isAdmin}>
                     <h3 class="section-title section-title--top-margin">${i18n.t('render-form.forms.ethics-commission-form.admin-voting-results-title')}</h3>
 
                     <div class="file-upload-container">
@@ -3424,10 +3420,10 @@ class FormalizeFormElement extends BaseFormElement {
                 </dbp-form-enum-element>
 
                 <article>
-
                     <dbp-form-string-element
                         subscribe="lang"
                         name="registryNumber"
+                        ?hidden=${!this.isAdmin}
                         maxlength="1000"
                         label="${i18n.t('render-form.forms.ethics-commission-form.registry-number-label')}"
                         description="${i18n.t('render-form.forms.ethics-commission-form.registry-number-description')}"
@@ -3676,98 +3672,94 @@ class FormalizeFormElement extends BaseFormElement {
                               `
                             : ''
                     }
+                    <div class="admin-fields" ?hidden=${!this.isAdmin}>
+                        <dbp-form-date-element
+                            subscribe="lang"
+                            name="studyDescription"
+                            ?hidden=${!this.isAdmin}
+                            label="${i18n.t(
+                                'render-form.forms.ethics-commission-form.study-description-label',
+                            )}"
+                            description="${i18n.t(
+                                'render-form.forms.ethics-commission-form.filled-by-admins-warning',
+                            )}"
+                            value=${data.studyDescription || ''}
+                            rows="5"></dbp-form-date-element>
 
-                    ${
-                        this.isAdmin
-                            ? html`
-                                  <div class="admin-fields">
-                                      <dbp-form-date-element
-                                          subscribe="lang"
-                                          name="studyDescription"
-                                          label="${i18n.t(
-                                              'render-form.forms.ethics-commission-form.study-description-label',
-                                          )}"
-                                          description="${i18n.t(
-                                              'render-form.forms.ethics-commission-form.filled-by-admins-warning',
-                                          )}"
-                                          value=${data.studyDescription || ''}
-                                          rows="5"></dbp-form-date-element>
+                        <dbp-form-date-element
+                            subscribe="lang"
+                            name="studyDescriptionDateOfTransmission"
+                            ?hidden=${!this.isAdmin}
+                            label="${i18n.t(
+                                'render-form.forms.ethics-commission-form.date-of-transmission-label',
+                            )}"
+                            description="${i18n.t(
+                                'render-form.forms.ethics-commission-form.filled-by-admins-warning',
+                            )}"
+                            value=${
+                                data.studyDescriptionDateOfTransmission || ''
+                            }></dbp-form-date-element>
 
-                                      <dbp-form-date-element
-                                          subscribe="lang"
-                                          name="studyDescriptionDateOfTransmission"
-                                          label="${i18n.t(
-                                              'render-form.forms.ethics-commission-form.date-of-transmission-label',
-                                          )}"
-                                          description="${i18n.t(
-                                              'render-form.forms.ethics-commission-form.filled-by-admins-warning',
-                                          )}"
-                                          value=${
-                                              data.studyDescriptionDateOfTransmission || ''
-                                          }></dbp-form-date-element>
+                        <div class="data-protection-wrapper">
+                            <dbp-form-enum-element
+                                subscribe="lang"
+                                name="dataProtectionChecked"
+                                ?hidden=${!this.isAdmin}
+                                display-mode="list"
+                                data-condition="yes-at"
+                                label="${i18n.t(
+                                    'render-form.forms.ethics-commission-form.data-protection-checked-label',
+                                )}"
+                                .items=${{
+                                    'yes-at': i18n.t(
+                                        'render-form.forms.ethics-commission-form.data-protection-checked-label-yes-at',
+                                    ),
+                                    not: i18n.t(
+                                        'render-form.forms.ethics-commission-form.data-protection-checked-label-not',
+                                    ),
+                                }}
+                                .value=${data.dataProtectionChecked || ''}></dbp-form-enum-element>
 
-                                      <div class="data-protection-wrapper">
-                                          <dbp-form-enum-element
+                            ${
+                                this.formData?.dataProtectionChecked === 'yes-at'
+                                    ? html`
+                                          <dbp-form-date-element
                                               subscribe="lang"
-                                              name="dataProtectionChecked"
-                                              display-mode="list"
-                                              data-condition="yes-at"
+                                              name="dataProtectionDate"
+                                              ?hidden=${!this.isAdmin}
+                                              class="fade-in"
                                               label="${i18n.t(
-                                                  'render-form.forms.ethics-commission-form.data-protection-checked-label',
+                                                  'render-form.forms.ethics-commission-form.data-protection-date-label',
                                               )}"
-                                              .items=${{
-                                                  'yes-at': i18n.t(
-                                                      'render-form.forms.ethics-commission-form.data-protection-checked-label-yes-at',
-                                                  ),
-                                                  not: i18n.t(
-                                                      'render-form.forms.ethics-commission-form.data-protection-checked-label-not',
-                                                  ),
-                                              }}
-                                              .value=${
-                                                  data.dataProtectionChecked || ''
-                                              }></dbp-form-enum-element>
-
-                                          ${
-                                              this.formData?.dataProtectionChecked === 'yes-at'
-                                                  ? html`
-                                                        <dbp-form-date-element
-                                                            subscribe="lang"
-                                                            name="dataProtectionDate"
-                                                            class="fade-in"
-                                                            label="${i18n.t(
-                                                                'render-form.forms.ethics-commission-form.data-protection-date-label',
-                                                            )}"
-                                                            description="${i18n.t(
-                                                                'render-form.forms.ethics-commission-form.filled-by-admins-warning',
-                                                            )}"
-                                                            value=${
-                                                                data.dataProtectionDate || ''
-                                                            }></dbp-form-date-element>
-                                                    `
-                                                  : this.formData?.dataProtectionChecked === 'not'
-                                                    ? html`
-                                                          <dbp-form-string-element
-                                                              subscribe="lang"
-                                                              name="dataProtectionComment"
-                                                              class="fade-in"
-                                                              label="${i18n.t(
-                                                                  'render-form.forms.ethics-commission-form.data-protection-comment-label',
-                                                              )}"
-                                                              description="${i18n.t(
-                                                                  'render-form.forms.ethics-commission-form.filled-by-admins-warning',
-                                                              )}"
-                                                              maxlength="1000"
-                                                              value=${
-                                                                  data.dataProtectionComment || ''
-                                                              }></dbp-form-string-element>
-                                                      `
-                                                    : ''
-                                          }
-                                      </div>
-                                  </div>
-                              `
-                            : ''
-                    }
+                                              description="${i18n.t(
+                                                  'render-form.forms.ethics-commission-form.filled-by-admins-warning',
+                                              )}"
+                                              value=${
+                                                  data.dataProtectionDate || ''
+                                              }></dbp-form-date-element>
+                                      `
+                                    : this.formData?.dataProtectionChecked === 'not'
+                                      ? html`
+                                            <dbp-form-string-element
+                                                subscribe="lang"
+                                                name="dataProtectionComment"
+                                                ?hidden=${!this.isAdmin}
+                                                class="fade-in"
+                                                label="${i18n.t(
+                                                    'render-form.forms.ethics-commission-form.data-protection-comment-label',
+                                                )}"
+                                                description="${i18n.t(
+                                                    'render-form.forms.ethics-commission-form.filled-by-admins-warning',
+                                                )}"
+                                                maxlength="1000"
+                                                value=${
+                                                    data.dataProtectionComment || ''
+                                                }></dbp-form-string-element>
+                                        `
+                                      : ''
+                            }
+                        </div>
+                    </div>
 
                     <dbp-form-string-element
                         subscribe="lang"
@@ -5818,93 +5810,79 @@ class FormalizeFormElement extends BaseFormElement {
                     </div>
                 </article>
 
-                <article>
-                    ${
-                        this.isAdmin
-                            ? html`
-                                  <h3 class="section-title">
-                                      ${i18n.t(
-                                          'render-form.download-widget.admin-voting-file-upload',
-                                      )}
-                                  </h3>
-                                  <div class="description">
-                                      <dbp-translated subscribe="lang">
-                                          <div slot="en">
-                                              <p>
-                                                  This field is filled in by the administrative
-                                                  office.
-                                              </p>
-                                          </div>
-                                          <div slot="de">
-                                              <p>
-                                                  Dieses Feld wird von der Geschäftsstelle
-                                                  ausgefüllt.
-                                              </p>
-                                          </div>
-                                      </dbp-translated>
-                                  </div>
+                <article ?hidden=${!this.isAdmin}>
+                    <h3 class="section-title">
+                        ${i18n.t('render-form.download-widget.admin-voting-file-upload')}
+                    </h3>
+                    <div class="description">
+                        <dbp-translated subscribe="lang">
+                            <div slot="en">
+                                <p>
+                                    This field is filled in by the administrative
+                                    office.
+                                </p>
+                            </div>
+                            <div slot="de">
+                                <p>
+                                    Dieses Feld wird von der Geschäftsstelle
+                                    ausgefüllt.
+                                </p>
+                            </div>
+                        </dbp-translated>
+                    </div>
 
-                                  <div class="file-upload-container">
-                                      <div class="file-upload-title-container">
-                                          <h4 class="attachments-title">
-                                              ${i18n.t(
-                                                  'render-form.forms.ethics-commission-form.admin-voting-results-title',
-                                              )}
-                                          </h4>
-                                          <div class="file-upload-limit-warning">
-                                              <span>
-                                                  ${i18n.t(
-                                                      'render-form.download-widget.file-upload-count-limit-warning',
-                                                      {
-                                                          count: this.fileUploadLimits
-                                                              ?.allowedFileUploadCount?.voting,
-                                                      },
-                                                  )}
-                                              </span>
-                                              <span>
-                                                  ${i18n.t(
-                                                      'render-form.download-widget.file-upload-size-limit-warning',
-                                                      {
-                                                          size: this.fileUploadLimits?.fileSizeLimit
-                                                              ?.voting,
-                                                      },
-                                                  )}
-                                              </span>
-                                              <span>
-                                                  ${i18n.t('render-form.download-widget.file-upload-extension-limit-warning', {extensions: this.fileUploadLimits?.allowedFileExtensions?.voting})}
-                                              </span>
-                                          </div>
-                                      </div>
+                    <div class="file-upload-container">
+                        <div class="file-upload-title-container">
+                            <h4 class="attachments-title">
+                                ${i18n.t(
+                                    'render-form.forms.ethics-commission-form.admin-voting-results-title',
+                                )}
+                            </h4>
+                            <div class="file-upload-limit-warning">
+                                <span>
+                                    ${i18n.t(
+                                        'render-form.download-widget.file-upload-count-limit-warning',
+                                        {
+                                            count: this.fileUploadLimits?.allowedFileUploadCount
+                                                ?.voting,
+                                        },
+                                    )}
+                                </span>
+                                <span>
+                                    ${i18n.t(
+                                        'render-form.download-widget.file-upload-size-limit-warning',
+                                        {
+                                            size: this.fileUploadLimits?.fileSizeLimit?.voting,
+                                        },
+                                    )}
+                                </span>
+                                <span>
+                                    ${i18n.t('render-form.download-widget.file-upload-extension-limit-warning', {extensions: this.fileUploadLimits?.allowedFileExtensions?.voting})}
+                                </span>
+                            </div>
+                        </div>
 
-                                      <div class="uploaded-files">
-                                          ${this.renderAttachedFilesHtml('voting')}
-                                      </div>
+                        <div class="uploaded-files">
+                            ${this.renderAttachedFilesHtml('voting')}
+                        </div>
 
-                                      <button
-                                          class="button is-secondary upload-button upload-button--voting"
-                                          .disabled=${
-                                              this.fileUploadCounts['voting'] >=
-                                                  this.fileUploadLimits?.allowedFileUploadCount
-                                                      ?.voting &&
-                                              this.filesByGroup['voting']?.filesToRemove?.size === 0
-                                          }
-                                          @click="${(event) => {
-                                              this.currentUploadGroup = 'voting';
-                                              this.openFilePicker(event);
-                                          }}">
-                                          <dbp-icon name="upload" aria-hidden="true"></dbp-icon>
-                                          ${i18n.t(
-                                              'render-form.download-widget.upload-file-button-label',
-                                              {
-                                                  count: this.fileUploadLimits
-                                                      ?.allowedFileUploadCount?.voting,
-                                              },
-                                          )}
-                                      </button>
-                                  </div>
-                              `
-                            : ''
-                    }
+                        <button
+                            class="button is-secondary upload-button upload-button--voting"
+                            .disabled=${
+                                this.fileUploadCounts['voting'] >=
+                                    this.fileUploadLimits?.allowedFileUploadCount?.voting &&
+                                this.filesByGroup['voting']?.filesToRemove?.size === 0
+                            }
+                            @click="${(event) => {
+                                this.currentUploadGroup = 'voting';
+                                this.openFilePicker(event);
+                            }}">
+                            <dbp-icon name="upload" aria-hidden="true"></dbp-icon>
+                            ${i18n.t('render-form.download-widget.upload-file-button-label', {
+                                count: this.fileUploadLimits?.allowedFileUploadCount?.voting,
+                            })}
+                        </button>
+                    </div>
                 </article>
             </form>
 
