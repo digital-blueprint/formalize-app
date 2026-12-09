@@ -790,9 +790,7 @@ export class BaseFormElement extends AuthMixin(ScopedElementsMixin(DBPLitElement
                                       aria-label="${i18n.t(
                                           'render-form.forms.base-object.save-button-text',
                                       )}">
-                                      <dbp-icon
-                                          name="checkmark-circle"
-                                          aria-hidden="true"></dbp-icon>
+                                      <dbp-icon name="save" aria-hidden="true"></dbp-icon>
                                       <span class="button-label">
                                           ${i18n.t('render-form.forms.base-object.save-button-text')}
                                       </span>
