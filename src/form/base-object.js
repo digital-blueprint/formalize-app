@@ -223,6 +223,7 @@ export class BaseFormElement extends AuthMixin(ScopedElementsMixin(DBPLitElement
         this.isDraftButtonAllowed = false;
         this.isDeleteSubmissionButtonAllowed = false;
         this.isSubmitButtonEnabled = false;
+        this.isSubmissionPending = false;
         this.isPrintButtonAllowed = false;
 
         // Form header observer
@@ -333,6 +334,22 @@ export class BaseFormElement extends AuthMixin(ScopedElementsMixin(DBPLitElement
         }
 
         this.sendSubmission(event);
+    }
+
+    /**
+     * @param {() => Promise<void>} submit
+     */
+    async runSubmissionRequest(submit) {
+        if (this.isSubmissionPending || this.submitted) {
+            return;
+        }
+
+        this.isSubmissionPending = true;
+        try {
+            await submit();
+        } finally {
+            this.isSubmissionPending = false;
+        }
     }
 
     /**
@@ -563,6 +580,7 @@ export class BaseFormElement extends AuthMixin(ScopedElementsMixin(DBPLitElement
             isDeleteSubmissionButtonAllowed: {type: Boolean, attribute: false},
             isDraftButtonAllowed: {type: Boolean, attribute: false},
             isSubmitButtonEnabled: {type: Boolean, attribute: false},
+            isSubmissionPending: {state: true},
             isPrintButtonAllowed: {type: Boolean, attribute: false},
             isDownloadButtonAllowed: {type: Boolean, attribute: false},
         };
@@ -805,6 +823,7 @@ export class BaseFormElement extends AuthMixin(ScopedElementsMixin(DBPLitElement
                                       class="form-submit-button"
                                       type="is-primary"
                                       no-spinner-on-click
+                                      ?disabled=${this.isSubmissionPending}
                                       @click=${(event) => {
                                           if (this.readOnly) {
                                               this.toggleSubmissionState(event);

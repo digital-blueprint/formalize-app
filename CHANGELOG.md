@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- v1.5.2 follow-up: the Ethics Commission form disables Submit while a submission request is pending, preventing duplicate requests from repeated clicks (task #77329).
 - v1.5.2 follow-up: submission tables show all rows on the selected page without an internal vertical scrollbar. Horizontal scrolling and the 100-row page-size option remain available (task #77200).
 
 ## v1.5.2

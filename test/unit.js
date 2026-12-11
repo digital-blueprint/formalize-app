@@ -4,6 +4,7 @@ import {
     validateRequiredFields,
 } from '@dbp-toolkit/form-elements/src/utils.js';
 import MediaTransparencyModule from '../src/modules/mediaTransparencyForm.js';
+import EthicsCommissionModule from '../src/modules/ethicsCommissionForm.js';
 import {setFeatureFlag} from '@dbp-toolkit/common';
 
 import '../src/dbp-formalize.js';
@@ -61,7 +62,39 @@ customElements.define(
 customElements.define('test-base-form-element', class extends BaseFormElement {});
 const MediaTransparencyForm = new MediaTransparencyModule().getFormComponent();
 customElements.define('test-media-transparency-form', class extends MediaTransparencyForm {});
+const EthicsCommissionForm = new EthicsCommissionModule().getFormComponent();
+customElements.define('test-ethics-commission-form', class extends EthicsCommissionForm {});
 customElements.define('dbp-formalize-row-actions-menu', class extends RowActionsMenu {});
+
+suite('Ethics form submission', () => {
+    test('ignores duplicate submissions while a request is pending and allows retry', async () => {
+        const form = document.createElement('test-ethics-commission-form');
+        const event = new CustomEvent('DbpFormalizeFormSubmission', {
+            detail: {submissionId: 'test-draft'},
+        });
+        let finishRequest;
+        let requestCount = 0;
+        form.submitForm = () => {
+            requestCount++;
+            return new Promise((resolve) => {
+                finishRequest = resolve;
+            });
+        };
+
+        const first = form.handleFormSubmission(event);
+        assert.isTrue(form.isSubmissionPending);
+        await form.handleFormSubmission(event);
+        assert.equal(requestCount, 1);
+        finishRequest();
+        await first;
+        assert.isFalse(form.isSubmissionPending);
+
+        const retry = form.handleFormSubmission(event);
+        assert.equal(requestCount, 2);
+        finishRequest();
+        await retry;
+    });
+});
 
 /** Returns the row actions menu in a table row action container. */
 const getRowActionsMenu = (container) =>

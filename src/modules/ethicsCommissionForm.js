@@ -711,9 +711,11 @@ class FormalizeFormElement extends BaseFormElement {
      * @param {CustomEvent} event - The event object containing the form data.
      */
     async handleFormSubmission(event) {
+        await this.runSubmissionRequest(() => this.submitForm(event.detail));
+    }
+
+    async submitForm(data) {
         const i18n = this._i18n;
-        // Access the data from the event detail
-        const data = event.detail;
 
         // POST or PATCH
         let isExistingDraft = false;
