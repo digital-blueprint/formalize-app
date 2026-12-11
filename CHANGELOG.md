@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- v1.5.2 follow-up: submission tables show all rows on the selected page without an internal vertical scrollbar. Horizontal scrolling and the 100-row page-size option remain available (task #77200).
+
 ## v1.5.2
 
 - v1.5.1 follow-up: added opt-in permission editing for submission collections in manage forms and translation overrides for form and collection permission dialog titles and descriptions. Standalone defaults and individual submission permissions are unchanged (task #76770).

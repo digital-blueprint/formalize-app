@@ -47,17 +47,12 @@ import {
     resolveManageFormsOverviewAction,
 } from '../src/manage-forms-overview-actions.js';
 import {ROUTING_URL_CHANGE_EVENT} from '../src/manage-forms-routing.js';
-import {
-    CustomTabulatorTable,
-    RowActionsMenu,
-    createRowActionsMenu,
-} from '../src/table-components.js';
+import {RowActionsMenu, createRowActionsMenu} from '../src/table-components.js';
 
 customElements.define('test-manage-forms-overview-page', class extends ManageFormsOverviewPage {});
 customElements.define('test-manage-forms', class extends ManageForms {});
 customElements.define('test-manage-submissions', class extends ManageSubmissions {});
 customElements.define('test-form-submissions', class extends FormSubmissions {});
-customElements.define('test-submissions-table', class extends CustomTabulatorTable {});
 customElements.define('test-form-links-modal', class extends FormLinksModal {});
 customElements.define(
     'test-manage-form-submissions-page',
@@ -1056,7 +1051,7 @@ suite('submission search performance', () => {
         assert.equal(host.routingUrl, '/form?submitted-search=Alice');
     });
 
-    test('searches wide submissions at page size 100 in one deferred pass', async function () {
+    test('shows all 100 rows of a wide submissions page and searches in one deferred pass', async function () {
         this.timeout(30000);
         const fields = Array.from({length: 150}, (_, index) => `field${index}`);
         const data = Array.from({length: 500}, (_, row) => ({
@@ -1064,33 +1059,37 @@ suite('submission search performance', () => {
             ...Object.fromEntries(fields.map((field) => [field, `${field} submission ${row}`])),
         }));
         data[499].optionalField = 'Only present in the last submission';
-        const component = document.createElement('test-submissions-table');
-        component.identifier = 'wide-submissions';
-        component.paginationSize = 100;
-        component.paginationEnabled = true;
-        component.setAttribute('overflow-y-scroll-enabled', '');
-        component.selectRowsEnabled = true;
-        component.columnConfigurationEnabled = true;
+        const page = document.createElement('test-manage-form-submissions-page');
+        page.showSubmissionTables = true;
+        page.enabledStates = {draft: false, submitted: true};
         setSubmissionFormOptions(host, 'submitted');
-        component.options = {
-            ...host.options_submissions.submitted,
-            data,
+        page.optionsSubmissions = {
+            draft: {},
+            submitted: {...host.options_submissions.submitted, data},
         };
-        document.body.appendChild(component);
-        let table;
+        document.body.appendChild(page);
         try {
+            await page.updateComplete;
+            const component = page.shadowRoot.querySelector(
+                '#tabulator-table-submissions-submitted',
+            );
+            component.paginationEnabled = true;
             await component.updateComplete;
             await new Promise((resolve) => {
                 component.addEventListener('dbp-tabulator-table-built', resolve, {once: true});
                 component.buildTable();
             });
-            table = component.tabulatorTable;
+            const table = component.tabulatorTable;
+            const pageSize = component.shadowRoot.querySelector('.tabulator-page-size');
+            pageSize.value = '100';
+            pageSize.dispatchEvent(new Event('change', {bubbles: true}));
+            assert.equal(table.getPageSize(), 100);
             assert.isOk(table.getColumn('optionalField'));
             await table.hideColumn('field149');
             let filterPasses = 0;
             table.on('dataFiltering', () => filterPasses++);
             host.submissionTables.submitted = component;
-            // Broad matches retain a full page of 100 rows, but only nearby rows need DOM nodes.
+            // Broad matches retain a full page of 100 rows.
             inputs.submitted.value = 'submission';
             search('submitted');
             assert.equal(filterPasses, 0);
@@ -1098,23 +1097,21 @@ suite('submission search performance', () => {
             assert.equal(filterPasses, 1);
             assert.equal(host.visibleRowCount.submitted, 500);
             assert.equal(table.getPageSize(), 100);
-            assert.isBelow(component.shadowRoot.querySelectorAll('.tabulator-row').length, 100);
             const holder = component.shadowRoot.querySelector('.tabulator-tableholder');
-            assert.equal(getComputedStyle(holder).overflowY, 'scroll');
-            assert.isAbove(holder.scrollHeight, holder.clientHeight);
-            holder.focus();
-            assert.strictEqual(component.shadowRoot.activeElement, holder);
+            assert.lengthOf(holder.querySelectorAll('.tabulator-row'), 100);
+            assert.notEqual(getComputedStyle(holder).overflowY, 'scroll');
+            assert.isAtMost(holder.scrollHeight - holder.clientHeight, 1);
+            assert.isAbove(holder.scrollWidth, holder.clientWidth);
+            holder.scrollLeft = 100;
+            assert.isAbove(holder.scrollLeft, 0);
+            holder.scrollLeft = 0;
 
-            // The header checkbox still selects the entire page, not just rendered rows.
+            // The header checkbox selects the current page, not every matching row.
             component.shadowRoot.querySelector('.tabulator-header input[type="checkbox"]').click();
             assert.lengthOf(table.getSelectedRows(), 100);
             assert.lengthOf(table.getData('active'), 500);
-            const lastRowOnPage = table.getRows('display').at(-1);
-            await table.scrollToRow(lastRowOnPage, 'bottom', false);
-            assert.isTrue(holder.contains(lastRowOnPage.getElement()));
-            assert.lengthOf(table.getSelectedRows(), 100);
             await table.setPage(2);
-            assert.lengthOf(table.getRows('display'), 100);
+            assert.lengthOf(holder.querySelectorAll('.tabulator-row'), 100);
             assert.include(table.getRows('display')[0].getData().field0, 'submission 100');
             filterPasses = 0;
             for (const value of ['field149', 'field149 submission', 'field149 submission 499']) {
@@ -1126,12 +1123,10 @@ suite('submission search performance', () => {
             assert.equal(filterPasses, 1);
             assert.equal(host.visibleRowCount.submitted, 1);
             assert.equal(table.getData('active')[0].field149, 'field149 submission 499');
-            assert.isBelow(
-                component.shadowRoot.getElementById(component.identifier).clientHeight,
-                window.innerHeight * 0.7,
-            );
+            assert.lengthOf(holder.querySelectorAll('.tabulator-row'), 1);
+            assert.isAtMost(holder.scrollHeight - holder.clientHeight, 1);
         } finally {
-            component.remove();
+            page.remove();
         }
     });
 

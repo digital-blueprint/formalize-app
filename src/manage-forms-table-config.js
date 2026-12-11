@@ -35,16 +35,14 @@ export function setSubmissionFormOptions(host, state) {
         autoColumns: 'full',
         rowHeight: 64,
         layout: 'fitDataStretch',
-        // Bound the viewport so large pages only render nearby rows, not the entire page.
-        maxHeight: '70vh',
-        renderVertical: 'virtual',
+        // Render the full paginator page and let the browser page scroll vertically.
+        renderVertical: 'basic',
         // layoutColumnsOnNewData: true,
         selectableRows: 'highlight',
         rowHeader: {
             formatter: 'rowSelection',
             titleFormatter: 'rowSelection',
             titleFormatterParams: {
-                // Select the whole page, including rows outside the virtual viewport.
                 rowRange: 'display',
             },
             headerSort: false,

@@ -627,7 +627,7 @@ export class ManageFormSubmissionsPage extends ScopedElementsMixin(DBPLitElement
                                 .options=${this.optionsSubmissions[state]}
                                 pagination-size="5"
                                 .paginationSizeStorageKey=${this.paginationSizeStorageKey}
-                                overflow-y-scroll-enabled
+                                sticky-header
                                 select-rows-enabled
                                 column-configuration-enabled
                                 column-configuration-in-header
