@@ -5,7 +5,6 @@
         "error-create-failed": "Failed to create form. Response status: {{status}}",
         "field-form-type": "Form type",
         "field-form-type-placeholder": "-- Please select --",
-        "section-general": "General Information",
         "success-created": "Form created successfully"
     },
     "edit-form": {

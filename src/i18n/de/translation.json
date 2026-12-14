@@ -5,7 +5,6 @@
         "error-create-failed": "Formular konnte nicht erstellt werden. Antwortstatus: {{status}}",
         "field-form-type": "Formulartyp",
         "field-form-type-placeholder": "-- Bitte wählen --",
-        "section-general": "Allgemeine Informationen",
         "success-created": "Formular erfolgreich erstellt"
     },
     "edit-form": {

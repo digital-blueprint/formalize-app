@@ -320,7 +320,6 @@ export class EditFormDialog extends ScopedElementsMixin(DBPLitElement) {
         const saveDisabled = !this._isFormValid || this._isSubmitting;
         const saveLabel = isEdit ? t('edit-form.save') : t('create-form.create');
         const showFormTypeSelector = !isEdit && this.creatableModules.length > 1;
-        const generalSectionTitle = t('create-form.section-general');
 
         return html`
             <dbp-modal
@@ -356,13 +355,6 @@ export class EditFormDialog extends ScopedElementsMixin(DBPLitElement) {
 
                 <!-- Form content -->
                 <div slot="content" class="dialog-content">
-                    ${
-                        generalSectionTitle
-                            ? html`
-                                  <h4 class="form-section-heading">${generalSectionTitle}</h4>
-                              `
-                            : ''
-                    }
                     ${
                         showFormTypeSelector
                             ? html`
@@ -490,13 +482,6 @@ export class EditFormDialog extends ScopedElementsMixin(DBPLitElement) {
             .btn-icon {
                 flex-shrink: 0;
                 top: 0;
-            }
-
-            /* Section headings */
-            .form-section-heading {
-                font-size: 1rem;
-                font-weight: 700;
-                margin: 1.25rem 0 0.75rem;
             }
 
             /* Form field wrapper for native elements (select) */
