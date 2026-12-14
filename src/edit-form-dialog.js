@@ -381,26 +381,6 @@ export class EditFormDialog extends ScopedElementsMixin(DBPLitElement) {
                             </span>
                             ${t('render-form.required-files-text')}
                         </p>
-                        <button
-                            id="dialog-save-btn"
-                            class="button is-primary save-btn"
-                            type="button"
-                            ?disabled="${saveDisabled}"
-                            @click="${this._onSave}">
-                            ${
-                                this._isSubmitting
-                                    ? html`
-                                          <dbp-mini-spinner></dbp-mini-spinner>
-                                      `
-                                    : html`
-                                          <dbp-icon
-                                              class="btn-icon"
-                                              name="save"
-                                              aria-hidden="true"></dbp-icon>
-                                      `
-                            }
-                            <span class="button-label">${saveLabel}</span>
-                        </button>
                     </div>
 
                     <!-- In-dialog notifications (appear above the modal, anchored to it) -->
@@ -493,6 +473,35 @@ export class EditFormDialog extends ScopedElementsMixin(DBPLitElement) {
                             : ''
                     }
                 </div>
+                <div slot="footer" class="sticky-footer">
+                    <dbp-button
+                        type="is-secondary"
+                        no-spinner-on-click
+                        @click="${() => this.close()}">
+                        <dbp-icon name="close" aria-hidden="true"></dbp-icon>
+                        <span class="button-label">${t('edit-form-dialog.cancel')}</span>
+                    </dbp-button>
+                    <button
+                        id="dialog-save-btn"
+                        class="button is-primary save-btn"
+                        type="button"
+                        ?disabled="${saveDisabled}"
+                        @click="${this._onSave}">
+                        ${
+                            this._isSubmitting
+                                ? html`
+                                      <dbp-mini-spinner></dbp-mini-spinner>
+                                  `
+                                : html`
+                                      <dbp-icon
+                                          class="btn-icon"
+                                          name="save"
+                                          aria-hidden="true"></dbp-icon>
+                                  `
+                        }
+                        <span class="button-label">${saveLabel}</span>
+                    </button>
+                </div>
             </dbp-modal>
         `;
     }
@@ -531,6 +540,13 @@ export class EditFormDialog extends ScopedElementsMixin(DBPLitElement) {
                 justify-content: space-between;
                 align-items: center;
                 padding-bottom: 1em;
+            }
+
+            .sticky-footer {
+                display: flex;
+                justify-content: flex-end;
+                gap: 10px;
+                padding-top: 1em;
             }
 
             .cancel-btn,

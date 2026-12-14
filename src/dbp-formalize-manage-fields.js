@@ -1579,7 +1579,7 @@ class ManageFields extends ScopedElementsMixin(DBPFormalizeLitElement) {
                 flex-wrap: wrap;
                 gap: 0.75rem;
                 justify-content: flex-end;
-                padding: 1em 0;
+                padding-top: 1rem;
             }
 
             .tabulator-table {

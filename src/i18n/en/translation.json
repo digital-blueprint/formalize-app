@@ -15,6 +15,7 @@
         "success-updated": "Form updated successfully"
     },
     "edit-form-dialog": {
+        "cancel": "Cancel",
         "skip-to-close-button": "Skip to the close button",
         "skip-to-save-button": "Skip to the {{label}} button"
     },
