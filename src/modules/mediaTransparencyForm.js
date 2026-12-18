@@ -1068,48 +1068,18 @@ class FormalizeFormElement extends BaseFormElement {
                         }
                     </h4>
 
-                    <span class="file-upload-limit-warning">
-                        ${i18n.t('render-form.download-widget.file-upload-count-limit-warning', {
-                            count: this.fileUploadLimits?.allowedFileUploadCount?.[groupName],
-                        })}
-                        ${i18n.t('render-form.download-widget.file-upload-size-limit-warning', {
-                            size: this.fileUploadLimits?.fileSizeLimit?.[groupName],
-                        })}
-                    </span>
-
                     <dbp-translated subscribe="lang">
                         <div slot="de">
-                            <p>Bitte benennen Sie Ihr Sujet nach folgenden Kriterien:</p>
-                            <ol>
-                                <li>Fortlaufende zweistellige Nummer: 01, 02, 03, &hellip;</li>
-                                <li>Abkürzung der OE/Institutes/ &hellip;</li>
-                                <li>Kategorie</li>
-                                <li>Medium</li>
-                                <li>Thema</li>
-                            </ol>
-                            <p>
-                                Zum Beispiel:
-                                <code>01_KM_Print_HelleKoepfe_DerGrazer_Motorenforschung.pdf</code>
+                            <p class="file-upload-limit-warning">
+                                Die zulässige Dateiformate sind PDF, JPG, PNG, MP3 und MP4. Max. 1
+                                Date mit max. 100 MB is erlaubt.
                             </p>
-
-                            <p>Punkte 2-5 dürfen keine Ziffern enthalten!</p>
-                            <p>Die zulässige Dateiformate sind PDF, JPG, PNG, MP3 und MP4.</p>
                         </div>
                         <div slot="en">
-                            <p>Please name your file according to the following criteria:</p>
-                            <ol>
-                                <li>Sequential two-digit number: 01, 02, 03, &hellip;</li>
-                                <li>Abbreviation of the organizational unit/institute/ &hellip;</li>
-                                <li>Category</li>
-                                <li>Medium</li>
-                                <li>Topic</li>
-                            </ol>
-                            <p>
-                                For example:
-                                <code>01_KM_Print_HelleKoepfe_DerGrazer_Motorenforschung.pdf</code>
+                            <p class="file-upload-limit-warning">
+                                The accepted file formats are PDF, JPG, PNG, MP3, and MP4. Max. 1
+                                file of max. 100 MB is allowed.
                             </p>
-                            <p>Items 2–5 must not contain any numbers!</p>
-                            <p>The accepted file formats are PDF, JPG, PNG, MP3, and MP4.</p>
                         </div>
                     </dbp-translated>
                 </div>
@@ -1774,15 +1744,6 @@ class FormalizeFormElement extends BaseFormElement {
                     )}"
                     .value=${data.campaignTitle || ''}></dbp-form-string-element>
 
-                <!-- Notes -->
-                <dbp-form-string-element
-                    subscribe="lang"
-                    name="notes"
-                    rows="5"
-                    maxlength="1000"
-                    label="${i18n.t('render-form.forms.media-transparency-form.field-notes-label')}"
-                    .value=${data.notes || ''}></dbp-form-string-element>
-
                 <!-- Reporting deadline period -->
                 <dbp-form-enum-element
                     subscribe="lang"
@@ -1984,22 +1945,6 @@ class FormalizeFormElement extends BaseFormElement {
                                       'render-form.forms.media-transparency-form.field-campaign-title-label',
                                   )}"
                                   .value=${data.campaignTitle || ''}></dbp-form-string-view>
-                          `
-                        : ''
-                }
-
-                <!-- Notes -->
-                ${
-                    data.notes
-                        ? html`
-                              <dbp-form-string-view
-                                  subscribe="lang"
-                                  name="notes"
-                                  rows="5"
-                                  label="${i18n.t(
-                                      'render-form.forms.media-transparency-form.field-notes-label',
-                                  )}"
-                                  .value=${data.notes || ''}></dbp-form-string-view>
                           `
                         : ''
                 }
