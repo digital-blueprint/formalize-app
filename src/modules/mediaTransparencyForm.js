@@ -1076,10 +1076,8 @@ class FormalizeFormElement extends BaseFormElement {
                             </p>
                         </div>
                         <div slot="en">
-                            <p class="file-upload-limit-warning">
-                                The accepted file formats are PDF, JPG, PNG, MP3, and MP4. Max. 1
-                                file of max. 100 MB is allowed.
-                            </p>
+                            <p>The accepted file formats are PDF, JPG, PNG, MP3, and MP4.</p>
+                            <p>Max. 1 file of max. 100 MB is allowed.</p>
                         </div>
                     </dbp-translated>
                 </div>
